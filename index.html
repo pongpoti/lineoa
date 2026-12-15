@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pongsit — LINE OA Applications</title>
+  <meta name="description" content="Explore Pongsit’s LINE Official Account apps for healthcare teams in Thailand. Try an operating room schedule and a monthly P4P scorecard tracker with sample data.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://pongpoti.github.io/pongsitpot.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pongpoti.github.io/pongsitpot.github.io/">
+  <meta property="og:title" content="Pongsit — LINE OA Applications">
+  <meta property="og:description" content="Explore two LINE apps for hospital teams in Thailand, with interactive previews in English and Thai.">
+  <meta property="og:image" content="https://pongpoti.github.io/pongsitpot.github.io/assets/preview.jpg">
+  <meta property="og:image:alt" content="Pongsit’s portfolio of LINE Official Account applications">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.3.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.6" ry="9.7"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="or-icon" viewBox="0 0 32 32"><path d="M3 15v-3a3 3 0 0 1 3-3h3V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3h3a3 3 0 0 1 3 3v3M3 21q.6 2 3 2h3v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3h3q2.4 0 3-2M2 18h9l3-6 4 10 2-4h10"/></symbol>
+    <symbol id="p4p-icon" viewBox="0 0 32 32"><path stroke-width="3.6" d="M6 25v-7m7 7V14m7 11V10m7 15V5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="37" height="37" alt="">Pongsit</a>
+      <div class="links">
+        <a href="#projects" data-th="ผลงาน">Projects</a>
+        <a href="#about" data-th="เกี่ยวกับผม">About</a>
+      </div>
+      <div class="language">
+        <button id="language" aria-expanded="false" aria-controls="languages" aria-label="EN · Change language">
+          <svg><use href="#globe"/></svg><span>EN</span><svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <div id="languages" hidden>
+          <button lang="en" aria-pressed="true">English</button>
+          <button lang="th" aria-pressed="false">ภาษาไทย</button>
+        </div>
+      </div>
+      <a class="github" href="https://github.com/pongpoti" aria-label="Pongsit on GitHub" target="_blank" rel="noopener">
+        <svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#external"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <p class="eyebrow" data-th="แฟ้มผลงานนักพัฒนา">Developer portfolio</p>
+          <h1><span>LINE OA</span><br><span data-th="แอปพลิเคชัน">Applications</span><i>.</i></h1>
+          <p class="summary" data-th="สวัสดีครับ ผม Pongsit พัฒนาแอปบน LINE Official Account เพื่อช่วยให้ทีมโรงพยาบาลทำงานประจำวันได้ง่ายขึ้น">Hi, I’m Pongsit. I build LINE Official Account apps that make daily tasks easier for hospital teams.</p>
+          <a class="action" href="#projects"><span data-th="ดูผลงาน">View projects</span><svg><use href="#down"/></svg></a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg class="orbit" viewBox="0 0 800 560">
+            <ellipse transform="rotate(-19 400 280)" cx="400" cy="280" rx="392" ry="170"/>
+            <path d="M71 255C6 43 431 55 670 294Q799 440 678 490T360 447"/>
+          </svg>
+          <img src="assets/line.webp" alt="" width="1400" height="980" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="wrap">
+      <div class="section-heading">
+        <h2 data-th="ผลงานที่คัดสรร">Selected projects</h2><span class="count">02</span>
+        <div class="layout">
+          <button data-mode="grid" aria-pressed="true" aria-label="Grid view / แบบตาราง"><svg><use href="#grid"/></svg></button>
+          <button data-mode="list" aria-pressed="false" aria-label="List view / แบบรายการ"><svg><use href="#list"/></svg></button>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="or">
+          <div class="app-icon"><svg><use href="#or-icon"/></svg></div>
+          <div class="card-copy">
+            <h3>OR SKH</h3>
+            <p data-th="เลือกห้องผ่าตัดจากแผนผังเพื่อดูตารางผ่าตัดประจำวัน">Check the daily surgery schedule by operating room.</p>
+          </div>
+          <button data-app="or" aria-haspopup="dialog"><span data-th="ดูรายละเอียด">View project</span><svg><use href="#external"/></svg></button>
+          <div class="device" aria-hidden="true"></div>
+        </article>
+        <article class="p4p">
+          <div class="app-icon"><svg><use href="#p4p-icon"/></svg></div>
+          <div class="card-copy">
+            <h3>P4P SakhonMSO</h3>
+            <p data-th="ส่งไฟล์คะแนน P4P ประจำเดือนและติดตามสถานะการส่งของแพทย์">Submit monthly P4P scorecards and track their status.</p>
+          </div>
+          <button data-app="p4p" aria-haspopup="dialog"><span data-th="ดูรายละเอียด">View project</span><svg><use href="#external"/></svg></button>
+          <div class="device" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+    <section id="about" class="wrap">
+      <h2 data-th="เกี่ยวกับผม">About me</h2>
+      <div>
+        <p data-th="ผมพัฒนาแอปให้ทีมโรงพยาบาลในจังหวัดสมุทรสาคร ใช้ LINE Front-end Framework (LIFF) เพื่อให้บุคลากรเปิดดูตารางผ่าตัดหรือส่งคะแนนประจำเดือนได้ใน LINE โดยไม่ต้องติดตั้งแอปเพิ่ม">I’m Pongsit. I build apps for hospital teams in Samut Sakhon, Thailand. I use the LINE Front-end Framework (LIFF) so staff can check a room schedule or file a monthly report inside LINE without installing another app.</p>
+        <a href="https://github.com/pongpoti" target="_blank" rel="noopener"><svg><use href="#github"/></svg>@pongpoti<svg><use href="#external"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© Pongsit</span><a href="#top"><span data-th="กลับขึ้นด้านบน">Back to top</span><svg><use href="#down"/></svg></a></footer>
+  <dialog aria-labelledby="project-name">
+    <button id="close" aria-label="Close / ปิด" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <div class="detail">
+      <div class="details">
+        <div class="app-icon"><svg><use href="#or-icon"/></svg></div>
+        <h2 id="project-name"></h2>
+        <p id="overview"></p>
+        <h3 data-th="ลองใช้งาน">Try the preview</h3>
+        <p id="instructions"></p>
+        <p class="notice" data-th="ภาพจำลองนี้ใช้ข้อมูลสมมติทั้งหมด">Illustrative preview with fictional data.</p>
+      </div>
+      <div class="demo"><div class="device"></div></div>
+    </div>
+  </dialog>
+</body>
+</html>
