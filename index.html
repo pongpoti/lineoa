@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -40,6 +40,7 @@
       <a class="brand" href="#top"><img src="assets/mark.svg" width="37" height="37" alt="">Pongsit</a>
       <div class="links">
         <a href="#projects">Projects</a>
+        <a href="#menus">Rich menus</a>
         <a href="#about">About</a>
       </div>
       <a class="github" href="https://github.com/pongpoti" aria-label="Pongsit on GitHub" target="_blank" rel="noopener">
@@ -114,6 +115,39 @@
         </article>
       </div>
     </section>
+    <section id="menus" class="wrap" aria-labelledby="menu-title">
+      <h2 id="menu-title">LINE rich menus</h2>
+      <p>Tap a menu item to see the screen it opens. All previews use fictional data.</p>
+      <div class="menu-grid">
+        <section aria-labelledby="or-menu-title">
+          <h3 id="or-menu-title">OR SKH <span>Concept</span></h3>
+          <button class="menu-board or-menu" data-menu-app="or" data-scene="board" aria-haspopup="dialog">
+            <img src="assets/or/mark.svg" width="96" height="96" alt="">
+            <strong>Operating room schedule</strong>
+            <span>Open OR SKH <svg><use href="#arrow"/></svg></span>
+          </button>
+        </section>
+        <section aria-labelledby="p4p-menu-title">
+          <h3 id="p4p-menu-title">P4P SakhonMSO</h3>
+          <div id="p4p-menu" class="menu-board">
+            <img src="assets/p4p/menu.svg" alt="" width="2500" height="1686">
+            <button id="status-menu" aria-controls="months" aria-label="P4P status by month"></button>
+            <button data-menu-app="p4p" data-scene="ranking" aria-label="Rankings" aria-haspopup="dialog"></button>
+            <button data-preview="roster" aria-label="Eligible staff" aria-haspopup="dialog"></button>
+            <button data-menu-app="p4p" data-scene="upload" aria-label="Upload P4P scorecard" aria-haspopup="dialog"></button>
+          </div>
+          <div id="months" class="menu-board" role="group" aria-label="P4P submission status by month" hidden>
+            <button data-preview="status-12" aria-haspopup="dialog">December <span>2026</span></button>
+            <button data-preview="pending" aria-haspopup="dialog">November <span>2026</span></button>
+            <button data-preview="status-10" aria-haspopup="dialog">October <span>2026</span></button>
+            <button data-preview="status-09" aria-haspopup="dialog">September <span>2026</span></button>
+            <button data-preview="status-08" aria-haspopup="dialog">August <span>2026</span></button>
+            <button data-preview="status-07" aria-haspopup="dialog">July <span>2026</span></button>
+            <button id="menu-back"><svg><use href="#arrow"/></svg> Back to main menu</button>
+          </div>
+        </section>
+      </div>
+    </section>
     <section id="about" class="wrap">
       <h2>About me</h2>
       <div>
@@ -158,6 +192,13 @@
   <dialog id="zoomed" aria-label="Enlarged screenshot">
     <button id="shrink" aria-label="Close enlarged screenshot" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     <img alt="">
+  </dialog>
+  <dialog id="menu-preview" aria-labelledby="preview-title">
+    <div class="preview-heading">
+      <h3 id="preview-title"></h3>
+      <button id="close-preview" aria-label="Close preview" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <img alt="" width="780" height="1600">
   </dialog>
 </body>
 </html>

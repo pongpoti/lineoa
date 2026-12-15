@@ -4,6 +4,8 @@
 
 A static, English-language showcase of OR SKH and P4P SakhonMSO. Each project has a 28-second silent walkthrough and a seven-image gallery. The mobile screens use the applications’ layouts with English labels and fictional data. The portfolio does not connect to hospital systems.
 
+[Explore the LINE rich menus](https://pongpoti.github.io/lineoa/#menus). P4P uses the original main menu layout and six-month selector with English labels. The OR SKH single-button concept follows the documented link to the operating room board. All menu actions open local previews.
+
 ## Development
 
 Run `npx serve -l 3000` in the repository root and open [localhost:3000](http://localhost:3000). GitHub Pages publishes the root of `main` without a build step.

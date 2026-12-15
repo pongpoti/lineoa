@@ -86,7 +86,7 @@ function setView(next) {
   }
 }
 
-function openViewer(button) {
+function openViewer(button, initialIndex = 0) {
   const card = button.closest('article');
   app = card.dataset.app;
   const project = projects[app];
@@ -110,7 +110,7 @@ function openViewer(button) {
     row.onclick = () => mode === 'video' ? playScene(i) : showScene(i);
     chapters.append(row);
   });
-  index = 0;
+  index = initialIndex;
   dialog.showModal();
   $('.details').scrollTop = 0;
   setView(button.dataset.open);
@@ -177,3 +177,42 @@ dialog.onclose = () => {
   video.removeAttribute('src');
   video.load();
 };
+
+// The LINE menu previews stay within the portfolio.
+$$('[data-menu-app]').forEach(button => {
+  button.onclick = () => {
+    const { menuApp, scene } = button.dataset;
+    const position = projects[menuApp].scenes.findIndex(([file]) => file === scene);
+    openViewer(document.querySelector(`[data-app="${menuApp}"] [data-open="gallery"]`), position);
+  };
+});
+
+function toggleMonths(show) {
+  $('#p4p-menu').hidden = show;
+  $('#months').hidden = !show;
+  const target = show ? $('#months button') : $('#status-menu');
+  target.focus({ preventScroll: true });
+}
+$('#status-menu').onclick = () => toggleMonths(true);
+$('#menu-back').onclick = () => toggleMonths(false);
+$('#months').onkeydown = event => {
+  if (event.key === 'Escape') toggleMonths(false);
+};
+
+const preview = $('#menu-preview');
+$$('[data-preview]').forEach(button => {
+  button.onclick = () => {
+    const file = button.dataset.preview;
+    const roster = file === 'roster';
+    const month = button.textContent.trim();
+    const screen = $('#menu-preview img');
+    $('#preview-title').textContent = roster ? 'Eligible staff' : month + ' · P4P status';
+    screen.alt = roster ? 'Sample directory of 24 physicians in six departments' :
+      'Sample list of physicians with outstanding scorecards for ' + month;
+    screen.src = 'assets/p4p/' + file + '.webp';
+    preview.showModal();
+    preview.scrollTop = 0;
+  };
+});
+$('#close-preview').onclick = () => preview.close();
+preview.onclick = event => { if (event.target === preview) preview.close(); };
