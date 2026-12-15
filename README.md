@@ -1,6 +1,6 @@
 # Pongsit Potikhun’s LINE OA portfolio
 
-[Visit the portfolio](https://pongpoti.github.io/pongsitpot.github.io/)
+[Visit the portfolio](https://pongpoti.github.io/lineoa/)
 
 A static, English-language showcase of OR SKH and P4P SakhonMSO. Each project has a 28-second silent walkthrough and a seven-image gallery. The mobile screens use the applications’ layouts with English labels and fictional data. The portfolio does not connect to hospital systems.
 
