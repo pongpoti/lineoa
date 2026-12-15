@@ -4,6 +4,7 @@ const $$ = selector => document.querySelectorAll(selector);
 const projects = {
   or: {
     description: 'Operating room teams at Samut Sakhon and Tha Chalom hospitals use the floor plan to check cases, review bookings and choose surgery dates.',
+    menu: ['menu', 0, 'LINE rich menu concept', 'OR SKH operating room schedule menu shown inside a LINE chat. Concept artwork.'],
     // Screenshot, video chapter start in seconds, title and accessible image description.
     scenes: [
       ['board', 0, 'Operating room map', 'Samut Sakhon floor plan with 13 operating rooms colored by department.'],
@@ -17,6 +18,7 @@ const projects = {
   },
   p4p: {
     description: 'Physicians submit monthly pay-for-performance (P4P) scorecards through LINE. They can check scores, see their history and track reports by department.',
+    menu: ['menu', 0, 'LINE rich menu', 'P4P status, rankings, eligible staff and upload options shown inside a LINE chat.'],
     scenes: [
       ['upload', 0, 'Reporting month', 'Monthly upload page with November selected and the December 5 deadline.'],
       ['confirm', 3.5, 'File confirmation', 'Excel file, reporting month and physician details ready for confirmation.'],
@@ -36,6 +38,7 @@ const chapters = $('#chapters');
 const gallery = $('.gallery');
 const image = $('#shot');
 let app, mode, index;
+const visibleScenes = () => mode === 'gallery' ? [projects[app].menu, ...projects[app].scenes] : projects[app].scenes;
 
 $$('.layout button').forEach(button => {
   button.onclick = () => {
@@ -49,7 +52,7 @@ function asset(file) {
 }
 
 function showScene(position) {
-  const scenes = projects[app].scenes;
+  const scenes = visibleScenes();
   index = (position + scenes.length) % scenes.length;
   const [file, , title, description] = scenes[index];
   Array.from(chapters.children).forEach((button, i) => {
@@ -71,6 +74,7 @@ function playScene(position) {
 }
 
 function setView(next) {
+  if (mode && mode !== next) index = 0;
   mode = next;
   const watching = next === 'video';
   $$('.modes button').forEach(button => button.setAttribute('aria-pressed', button.dataset.view === next));
@@ -78,6 +82,18 @@ function setView(next) {
   gallery.hidden = watching;
   video.hidden = !watching;
   $('#fallback').hidden = true;
+  chapters.replaceChildren();
+  visibleScenes().forEach(([file, start, name], i) => {
+    const row = document.createElement('button');
+    const thumbnail = new Image();
+    thumbnail.alt = '';
+    thumbnail.src = asset(file + '.webp');
+    const time = document.createElement('span');
+    time.textContent = '0:' + String(Math.round(start)).padStart(2, '0');
+    row.append(thumbnail, name, time);
+    row.onclick = () => mode === 'video' ? playScene(i) : showScene(i);
+    chapters.append(row);
+  });
   if (watching) {
     playScene(index);
   } else {
@@ -98,18 +114,7 @@ function openViewer(button, initialIndex = 0) {
   video.setAttribute('aria-label', title + ' feature walkthrough with on-screen titles');
   video.poster = asset('poster.webp');
   $('#fallback a').href = asset('tour.mp4');
-  chapters.replaceChildren();
-  project.scenes.forEach(([file, start, name], i) => {
-    const row = document.createElement('button');
-    const thumbnail = new Image();
-    thumbnail.alt = '';
-    thumbnail.src = asset(file + '.webp');
-    const time = document.createElement('span');
-    time.textContent = '0:' + String(Math.round(start)).padStart(2, '0');
-    row.append(thumbnail, name, time);
-    row.onclick = () => mode === 'video' ? playScene(i) : showScene(i);
-    chapters.append(row);
-  });
+  mode = undefined;
   index = initialIndex;
   dialog.showModal();
   $('.details').scrollTop = 0;
@@ -182,7 +187,7 @@ dialog.onclose = () => {
 $$('[data-menu-app]').forEach(button => {
   button.onclick = () => {
     const { menuApp, scene } = button.dataset;
-    const position = projects[menuApp].scenes.findIndex(([file]) => file === scene);
+    const position = 1 + projects[menuApp].scenes.findIndex(([file]) => file === scene);
     openViewer(document.querySelector(`[data-app="${menuApp}"] [data-open="gallery"]`), position);
   };
 });
