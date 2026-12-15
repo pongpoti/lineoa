@@ -1,138 +1,179 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => document.querySelectorAll(selector);
+
+const projects = {
+  or: {
+    description: 'Operating room teams at Samut Sakhon and Tha Chalom hospitals use the floor plan to check cases, review bookings and choose surgery dates.',
+    // Screenshot, video chapter start in seconds, title and accessible image description.
+    scenes: [
+      ['board', 0, 'Operating room map', 'Samut Sakhon floor plan with 13 operating rooms colored by department.'],
+      ['room', 3.5, 'Daily case list', 'The five cases in OR 2, with scheduled times and surgery status indicators.'],
+      ['note', 7, 'Surgeon’s notes', 'Case details and equipment requests for a fictional patient.'],
+      ['alert', 10.5, 'Booking alerts', 'Four bookings that do not match the hospital schedule.'],
+      ['book', 15, 'Room booking', 'Booking form with a surgery date and an optional time.'],
+      ['calendar', 18.8, 'Surgery calendar', 'November calendar with available surgery dates.'],
+      ['tha', 23, 'Tha Chalom Hospital', 'The second hospital’s layout with four operating rooms.']
+    ]
+  },
+  p4p: {
+    description: 'Physicians submit monthly pay-for-performance (P4P) scorecards through LINE. They can check scores, see their history and track reports by department.',
+    scenes: [
+      ['upload', 0, 'Reporting month', 'Monthly upload page with November selected and the December 5 deadline.'],
+      ['confirm', 3.5, 'File confirmation', 'Excel file, reporting month and physician details ready for confirmation.'],
+      ['result', 8, 'Score receipt', 'Receipt for a sample November scorecard submitted on time.'],
+      ['history', 11.5, 'Submission history', 'A physician’s previous submissions, with scores and dates.'],
+      ['pending', 15.5, 'Outstanding reports', 'Six outstanding reports on the monthly submission list.'],
+      ['filter', 19, 'Department filter', 'The Orthopedics team’s submission status by physician.'],
+      ['ranking', 23.5, 'On-time submissions', 'November submissions listed in the order they arrived.']
+    ]
+  }
+};
+
 const dialog = $('dialog');
-const language = $('#language');
-const languages = $('#languages');
-const isThai = () => document.documentElement.lang === 'th';
-const t = (en, th) => isThai() ? th : en;
+const zoomed = $('#zoomed');
+const video = $('video');
+const chapters = $('#chapters');
+const gallery = $('.gallery');
+const image = $('#shot');
+let app, mode, index;
 
-function toggleLanguages(open) {
-  languages.hidden = !open;
-  language.setAttribute('aria-expanded', String(open));
+$$('.layout button').forEach(button => {
+  button.onclick = () => {
+    $('.cards').classList.toggle('list', button.dataset.mode === 'list');
+    $$('.layout button').forEach(option => option.setAttribute('aria-pressed', option === button));
+  };
+});
+
+function asset(file) {
+  return 'assets/' + app + '/' + file;
 }
-language.onclick = () => toggleLanguages(languages.hidden);
-document.addEventListener('click', e => {
-  if (!e.target.closest('.language')) toggleLanguages(false);
-});
-document.addEventListener('focusin', e => {
-  if (!e.target.closest('.language')) toggleLanguages(false);
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !languages.hidden) {
-    toggleLanguages(false);
-    language.focus();
-  }
-});
 
-function translate(lang) {
-  document.documentElement.lang = lang;
-  $('#language span').textContent = lang.toUpperCase();
-  language.setAttribute("aria-label", t("EN · Change language", "TH · เปลี่ยนภาษา"));
-  $$('#languages button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.lang === lang)));
-  $$('[data-th]').forEach(el => {
-    el.dataset.en ??= el.textContent;
-    el.textContent = t(el.dataset.en, el.dataset.th);
+function showScene(position) {
+  const scenes = projects[app].scenes;
+  index = (position + scenes.length) % scenes.length;
+  const [file, , title, description] = scenes[index];
+  Array.from(chapters.children).forEach((button, i) => {
+    button.setAttribute('aria-current', i === index ? 'step' : 'false');
   });
-  $$('.cards article').forEach(el => {
-    const btn = el.querySelector('button');
-    btn.setAttribute('aria-label', btn.textContent + ' ' + el.querySelector('h3').textContent);
-    preview(el.querySelector('.device'), btn.dataset.app, false);
-  });
-}
-$$('#languages button').forEach(btn => btn.onclick = () => {
-  translate(btn.lang);
-  try { localStorage.setItem('locale', btn.lang); } catch {}
-  toggleLanguages(false);
-  language.focus();
-});
-$$('.layout button').forEach(btn => btn.onclick = () => {
-  $('.cards').classList.toggle('list', btn.dataset.mode === 'list');
-  $$('.layout button').forEach(option => option.setAttribute('aria-pressed', String(option === btn)));
-});
-
-// These small, self-contained examples never connect to the hospital systems.
-const rooms = [
-  ['08:00', '10:30', '13:00'], ['09:30', '11:30'], ['08:30', '10:00', '12:30', '15:00'],
-  ['09:00'], ['08:30', '14:00'], ['10:00', '13:00', '15:30']
-];
-const reports = [
-  { en: 'Jan', th: 'ม.ค.', received: 72, total: 80, day: 3 },
-  { en: 'Feb', th: 'ก.พ.', received: 68, total: 80, day: 4 },
-  { en: 'Mar', th: 'มี.ค.', received: 76, total: 80, day: 2 }
-];
-
-function preview(device, app, interactive) {
-  const or = app === 'or';
-  const controls = or ? rooms.map((_, i) => 'OR ' + (i + 1)) : reports.map(m => t(m.en, m.th));
-  const tag = interactive ? 'button' : 'span';
-  const title = or ? 'OR SKH' : 'P4P SakhonMSO';
-  device.innerHTML = `
-    <div class="screen">
-      <div class="status" aria-hidden="true">9:41<i></i>
-        <svg viewBox="0 0 56 14">
-          <path d="M1 12V10m4 2V8m4 4V6m4 6V3" stroke-width="3"/>
-          <path d="M19 5q6-6 13 0M21 8q4-4 9 0m-6 3q1.5-1.6 3 0" stroke-width="2.5"/>
-          <rect x="37" y="3" width="16" height="9" rx="2" fill="currentColor"/><path d="M55.5 6v3"/>
-        </svg>
-      </div>
-      <div class="app-bar"><svg><use href="#${app}-icon"/></svg>${title}</div>
-      <div class="dashboard">
-        <strong>${or ? t('Room schedule','ตารางห้องผ่าตัด') : t('P4P dashboard','ภาพรวม P4P')}</strong>
-        <small>${or ? t('Monday, 16 March','วันจันทร์ที่ 16 มีนาคม') : t('Monthly submissions','สถานะการส่งรายเดือน')}</small>
-        <div class="choices">
-          ${controls.map(label => `<${tag}>${label}</${tag}>`).join('')}
-        </div>
-        <div class="results" aria-live="polite"></div>
-      </div>
-    </div>`;
-  const options = device.querySelectorAll('.choices > *');
-  const results = device.querySelector('.results');
-  function select(index) {
-    options.forEach((option, i) => {
-      option.classList.toggle('active', i === index);
-      if (interactive) option.setAttribute('aria-pressed', String(i === index));
-    });
-    if (or) {
-      results.innerHTML = `<b>OR ${index+1} · ${t('Schedule','ตารางเวลา')}</b>` +
-        rooms[index].map((time, i) => `<div class="row"><b>${time}</b><span>${t('Case','เคสที่')} ${i+1}</span></div>`).join('');
-    } else {
-      const { received, total, day } = reports[index];
-      const percent = Math.round(received / total * 100);
-      const nextMonth = [t('Feb','ก.พ.'),t('Mar','มี.ค.'),t('Apr','เม.ย.')][index];
-      results.innerHTML = `
-        <div class="stats">
-          <div class="donut" style="--percentage: ${percent}%"><b>${percent}%</b></div>
-          <div><b>${received} / ${total}</b><small>${t('Submitted','ส่งแล้ว')}</small></div>
-        </div>
-        <div class="row">${t('Pending','รอส่ง')}<b>${total-received}</b></div>
-        <div class="row">${t('My scorecard','ไฟล์ของฉัน')}<b>✓ ${day} ${nextMonth}</b></div>`;
-    }
+  if (mode === 'gallery') {
+    image.src = asset(file + '.webp');
+    image.alt = description;
+    $('#caption').textContent = title + ' · ' + (index + 1) + ' / ' + scenes.length;
   }
-  if (interactive) options.forEach((option, i) => option.onclick = () => select(i));
-  select(or ? 0 : 2);
 }
 
-$$('[data-app]').forEach(button => button.onclick = () => {
-  const app = button.dataset.app;
-  const or = app === 'or';
+function playScene(position) {
+  showScene(position);
+  if (!video.hasAttribute('src')) video.src = asset('tour.mp4');
+  video.currentTime = projects[app].scenes[index][1];
+  // Native controls remain available if the browser requires a second tap.
+  video.play().catch(() => {});
+}
+
+function setView(next) {
+  mode = next;
+  const watching = next === 'video';
+  $$('.modes button').forEach(button => button.setAttribute('aria-pressed', button.dataset.view === next));
+  chapters.setAttribute('aria-label', watching ? 'Video chapters' : 'Gallery screenshots');
+  gallery.hidden = watching;
+  video.hidden = !watching;
+  $('#fallback').hidden = true;
+  if (watching) {
+    playScene(index);
+  } else {
+    video.pause();
+    showScene(index);
+  }
+}
+
+function openViewer(button) {
+  const card = button.closest('article');
+  app = card.dataset.app;
+  const project = projects[app];
+  const title = card.querySelector('h3').textContent;
   dialog.className = app;
-  $('#project-name').textContent = button.closest('article').querySelector('h3').textContent;
-  $('.details use').setAttribute('href', '#' + app + '-icon');
-  $('#overview').textContent = or
-    ? t('Staff at Samut Sakhon and Tha Chalom hospitals can open the operating suite floor plan in LINE. Selecting a room shows its scheduled cases for the day.',
-        'บุคลากรโรงพยาบาลสมุทรสาครและโรงพยาบาลท่าฉลอมเปิดแผนผังห้องผ่าตัดใน LINE แล้วเลือกห้องเพื่อดูรายการผ่าตัดในแต่ละวันได้')
-    : t('Physicians use LINE to upload their monthly pay-for-performance (P4P) scorecards as Excel files. They can check their submission history and see which reports are still due by physician or department.',
-        'แพทย์ส่งไฟล์ Excel คะแนน P4P ประจำเดือนผ่าน LINE ดูประวัติการส่ง และตรวจสอบสถานะการส่งตามชื่อแพทย์หรือกลุ่มงานได้');
-  $('#instructions').textContent = or
-    ? t('Choose a room to see its time slots.', 'เลือกห้องเพื่อดูตารางผ่าตัด')
-    : t('Choose a month to see how many scorecards have arrived and when yours was submitted.', 'เลือกเดือนเพื่อดูจำนวนไฟล์ที่ส่งแล้วและวันที่คุณส่งไฟล์');
-  preview($('.demo .device'), app, true);
+  $('#project-name').textContent = title;
+  $('.viewer-title use').setAttribute('href', '#' + app + '-icon');
+  $('#overview').textContent = project.description;
+  video.setAttribute('aria-label', title + ' feature walkthrough with on-screen titles');
+  video.poster = asset('poster.webp');
+  $('#fallback a').href = asset('tour.mp4');
+  chapters.replaceChildren();
+  project.scenes.forEach(([file, start, name], i) => {
+    const row = document.createElement('button');
+    const thumbnail = new Image();
+    thumbnail.alt = '';
+    thumbnail.src = asset(file + '.webp');
+    const time = document.createElement('span');
+    time.textContent = '0:' + String(Math.round(start)).padStart(2, '0');
+    row.append(thumbnail, name, time);
+    row.onclick = () => mode === 'video' ? playScene(i) : showScene(i);
+    chapters.append(row);
+  });
+  index = 0;
   dialog.showModal();
-  dialog.scrollTop = 0;
-});
-$('#close').onclick = () => dialog.close();
-dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+  $('.details').scrollTop = 0;
+  setView(button.dataset.open);
+}
 
-let initialLanguage = 'en';
-try { if (localStorage.getItem('locale') === 'th') initialLanguage = 'th'; } catch {}
-translate(initialLanguage);
+$$('[data-open]').forEach(button => button.onclick = () => openViewer(button));
+$$('[data-view]').forEach(button => button.onclick = () => {
+  if (mode !== button.dataset.view) setView(button.dataset.view);
+});
+video.ontimeupdate = () => {
+  if (!dialog.open || mode !== 'video') return;
+  const i = projects[app].scenes.findLastIndex(scene => scene[1] <= video.currentTime);
+  if (i >= 0 && index !== i) showScene(i);
+};
+video.onerror = () => {
+  if (dialog.open && mode === 'video') {
+    video.hidden = true;
+    $('#fallback').hidden = false;
+  }
+};
+
+$('#prev').onclick = () => showScene(index - 1);
+$('#next').onclick = () => showScene(index + 1);
+dialog.onkeydown = event => {
+  if (mode !== 'gallery') return;
+  if (event.key === 'ArrowLeft') showScene(index - 1);
+  if (event.key === 'ArrowRight') showScene(index + 1);
+};
+const photo = $('#photo');
+let touch;
+photo.onpointerdown = event => {
+  if (event.pointerType !== 'touch') return;
+  touch = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+};
+photo.onpointercancel = () => { touch = null; };
+photo.onpointerup = event => {
+  if (!touch) return;
+  const dx = event.clientX - touch.x;
+  const dy = event.clientY - touch.y;
+  touch = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+    showScene(index + (dx < 0 ? 1 : -1));
+  } else if (Math.hypot(dx, dy) < 10) {
+    enlarge();
+  }
+};
+photo.onclick = event => {
+  if (event.pointerType !== 'touch' && !zoomed.open) enlarge();
+};
+function enlarge() {
+  const full = $('#zoomed img');
+  full.src = image.src;
+  full.alt = image.alt;
+  zoomed.showModal();
+  zoomed.scrollTop = 0;
+}
+$('#shrink').onclick = () => zoomed.close();
+$('#close').onclick = () => dialog.close();
+[dialog, zoomed].forEach(viewer => {
+  viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+});
+dialog.onclose = () => {
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+};

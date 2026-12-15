@@ -1,13 +1,15 @@
-# Pongsit’s LINE OA portfolio
+# Pongsit Potikhun’s LINE OA portfolio
 
 [Visit the portfolio](https://pongpoti.github.io/pongsitpot.github.io/)
 
-This bilingual static site showcases OR SKH and P4P SakhonMSO. The interactive phone previews use fictional schedules and scorecards stored in `app.js`. They work offline once the page loads and make no requests to hospital services.
+A static, English-language showcase of OR SKH and P4P SakhonMSO. Each project has a 28-second silent walkthrough and a seven-image gallery. The mobile screens use the applications’ layouts with English labels and fictional data. The portfolio does not connect to hospital systems.
 
 ## Development
 
-Run `python3 -m http.server 3000` in the repository root and open [localhost:3000](http://localhost:3000). There is no build step. GitHub Pages publishes the root of `main`.
+Run `npx serve -l 3000` in the repository root and open [localhost:3000](http://localhost:3000). GitHub Pages publishes the root of `main` without a build step.
 
-- Edit the English text and Thai translations in `index.html`. The dialogs and preview controls are in `app.js`.
-- Keep demo data fictional. Check both languages and layouts on mobile and desktop before publishing.
-- The fonts are Plus Jakarta Sans and Noto Sans Thai, distributed under the licenses in `assets/`.
+- The portfolio text and project cards live in `index.html`. Video chapters, gallery order and image descriptions live in `app.js`.
+- Use the OR SKH development preview and local P4P fixtures when refreshing the media. Review all captures for sensitive data before publication.
+- The videos use H.264 MP4. The screenshots and posters use WebP. Plus Jakarta Sans is distributed under the license in `assets/OFL.txt`.
+
+The bio draws on [Ekachai Hospital’s physician profile](https://www.ekachaihospital.com/th/dr-pongsit-potikhun/) and [Siriraj’s orthopedic fellowship directory](https://www.si.mahidol.ac.th/th/department/orthopedics/012-education-fellow.htm).
