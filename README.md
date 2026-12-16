@@ -2,7 +2,9 @@
 
 [Visit the portfolio](https://pongpoti.github.io/lineoa/)
 
-A static, English-language showcase of OR SKH and P4P SakhonMSO. Each project has a 28-second silent walkthrough and an eight-image gallery. The first gallery image shows its LINE rich menu inside a mobile chat. P4P uses the original rich menu artwork translated into English. The OR SKH menu is labeled as a concept because its original artwork was unavailable. The mobile screens use the applications’ layouts with English labels and fictional data. The portfolio does not connect to hospital systems.
+A static, English-language showcase of OR SKH, P4P SakhonMSO and Fellow Logbook. Each project has a 28-second silent walkthrough and a mobile gallery. The first gallery images show LINE rich menus inside a mobile chat. P4P and Fellow Logbook use their original rich menu artwork. The OR SKH menu is labeled as a concept because its original artwork was unavailable. The mobile screens use the applications’ layouts with English labels and fictional data. The portfolio does not connect to hospital systems.
+
+Fellow Logbook includes both fellow and staff rich menus, case entry, AO/OTA classification, a sample case log, PDF export, and a sample cases-by-fellow LINE Flex Message. Its gallery has eleven images. The Flex Message preview uses fictional names and counts and follows the repository’s `buildCasesByFellowMessages` card structure. The app screen captures come from an isolated demo with synthetic cases.
 
 ## Development
 

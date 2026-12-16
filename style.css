@@ -68,9 +68,10 @@ h2 { font-size: clamp(29px,2.5vw,36px); letter-spacing: -.04em; font-weight: 800
 .layout button:hover { color: var(--ink) }
 .layout button[aria-pressed=true] { background: white; color: var(--ink); box-shadow: 0 1px 4px #18203420 }
 .layout svg { width: 18px; height: 18px; stroke-width: 2.1 }
-.cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px }
+.cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px }
 .or { --accent: #009f74; --bright: #0cca97; --tint: #e4faf2; --pale: #f0fcf7; --deep: #bcf1df; --border: #c4f1e3 }
 .p4p { --accent: #7352e6; --bright: #987fff; --tint: #f0edff; --pale: #f7f5ff; --deep: #d9d1ff; --border: #e1dcfe }
+.fellow { --accent: #0d756b; --bright: #36b5a5; --tint: #e3f5f1; --pale: #f2fbf8; --deep: #c5eae3; --border: #c5e8e1 }
 article,.stage { isolation: isolate; position: relative; background: linear-gradient(115deg,var(--pale),var(--tint) 49%,var(--deep)); border-radius: 24px; overflow: hidden }
 article { display: flex; align-items: flex-start; flex-direction: column; padding: clamp(26px,2.55vw,36px); border: 1px solid var(--border); min-height: 348px }
 article::before,.stage::before { z-index: -1; content: ''; position: absolute; inset: 0; background: linear-gradient(#fff8 1px,transparent 1px),linear-gradient(90deg,#fff8 1px,transparent 1px); background-size: 32px 32px; mask-image: linear-gradient(100deg,transparent 29%,black); pointer-events: none }
@@ -85,6 +86,11 @@ h3 { letter-spacing: -.035em; font-size: clamp(21px,2vw,28px); line-height: 1.23
 .media-links button:first-child:hover { background: #303745; transform: translateY(-2px) }
 .media-links button:last-child:hover { color: color-mix(in srgb,var(--accent) 73%,black) }
 .media-links svg { height: 18px; width: 18px; stroke-width: 2 }
+@media (min-width: 1051px) {
+  .cards article .media-links { flex-direction: column; align-items: flex-start; gap: 4px }
+  .cards article .media-links button:last-child { margin-left: 9px }
+  .cards article .device { width: 34%; right: 2%; top: 15% }
+}
 .cards.list { grid-template-columns: 1fr; gap: 14px }
 .list article { padding: 24px 28px; flex-direction: row; align-items: center; gap: 24px; min-height: 0 }
 .list .card-copy { margin: 0; width: auto; flex: 1 }
@@ -111,6 +117,7 @@ article:hover .device { transform: translateY(-7px) rotate(5deg) }
 .screen img { width: 100%; height: auto; border-radius: 0 0 13cqw 13cqw; margin-top: -1px }
 .or .status { background: #f7f2ef }
 .p4p .status { background: #514030; color: white }
+.fellow .status { background: #0d756b; color: white }
 html:has(dialog[open]) { overflow: hidden }
 dialog { margin: auto; padding: 0; border: 0; border-radius: 26px; width: min(888px,94vw); max-height: 95dvh; color: var(--ink); overscroll-behavior: contain }
 dialog::backdrop { background: #0b192c87; backdrop-filter: blur(7px) }
@@ -175,12 +182,15 @@ video { background: #0c0d11; aspect-ratio: 864/1800 }
   .wrap { width: 90% }
   nav { height: 74px }
   .summary { max-width: 93% }
-  .cards { gap: 16px }
+  .cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
   .card-copy { width: 54% }
   .card-copy p { font-size: 14px }
   article .device { top: 16%; right: 3.8% }
   .app-icon { width: 50px; height: 50px; border-radius: 15px }
   .app-icon svg { width: 30px; height: 30px }
+}
+@media (min-width: 851px) and (max-width: 1050px) {
+  .cards .fellow { grid-column: 1 / -1 }
 }
 @media (max-width: 850px) {
   .cards { grid-template-columns: 1fr }

@@ -28,6 +28,31 @@ const projects = {
       ['filter', 19, 'Department filter', 'The Orthopedics team’s submission status by physician.'],
       ['ranking', 23.5, 'On-time submissions', 'November submissions listed in the order they arrived.']
     ]
+  },
+  fellow: {
+    description: 'Orthopedic trauma fellows record operative cases, classify fractures with an AO/OTA body map, review their case log and export a PDF. A LINE broadcast summarizes cases by fellow.',
+    gallery: [
+      ['menu-logbook', 0, 'Fellow rich menu', 'The original Open Logbook rich menu in a sample LINE chat.'],
+      ['menu-staff', 0, 'Staff rich menu', 'The original Fellow Cases rich menu for verified staff in a sample LINE chat.'],
+      ['broadcast', 0, 'Broadcast summary', 'Sample LINE Flex Message showing cases by fellow, with fictional names and counts.'],
+      ['entry', 0, 'New case entry', 'Fictional case entry with operation date, timing and institution.'],
+      ['diagnosis', 0, 'Diagnosis', 'Fictional diagnosis in the app’s real mobile form layout.'],
+      ['classification', 0, 'AO/OTA body map', 'Interactive anatomic region diagram for fracture classification.'],
+      ['region', 0, 'Fracture region', 'Forearm region selected on the AO/OTA diagram.'],
+      ['procedure', 0, 'Procedure and role', 'Procedure, type of surgery and the fellow’s role.'],
+      ['cases', 0, 'Case log', 'Two fictional operative cases in the searchable log.'],
+      ['case-detail', 0, 'Case details', 'Expanded details of a fictional operation.'],
+      ['pdf', 0, 'PDF export', 'Month range controls for exporting the logbook.']
+    ],
+    scenes: [
+      ['entry', 0, 'Record a case', 'Date, timing and institution in the entry form.'],
+      ['diagnosis', 4, 'Describe the injury', 'Diagnosis in the entry form.'],
+      ['classification', 8, 'Classify the fracture', 'AO/OTA diagram in the mobile form.'],
+      ['procedure', 12, 'Capture your role', 'Procedure details and role selection.'],
+      ['cases', 16, 'Review cases', 'Searchable case log.'],
+      ['case-detail', 20, 'Open case details', 'Expanded sample case.'],
+      ['broadcast', 24, 'Share a summary', 'Sample cases by fellow Flex Message.']
+    ]
   }
 };
 
@@ -38,7 +63,7 @@ const chapters = $('#chapters');
 const gallery = $('.gallery');
 const image = $('#shot');
 let app, mode, index;
-const visibleScenes = () => mode === 'gallery' ? [projects[app].menu, ...projects[app].scenes] : projects[app].scenes;
+const visibleScenes = () => mode === 'gallery' ? (projects[app].gallery || [projects[app].menu, ...projects[app].scenes]) : projects[app].scenes;
 
 $$('.layout button').forEach(button => {
   button.onclick = () => {
@@ -111,6 +136,7 @@ function openViewer(button, initialIndex = 0) {
   $('#project-name').textContent = title;
   $('.viewer-title use').setAttribute('href', '#' + app + '-icon');
   $('#overview').textContent = project.description;
+  $('#gallery-count').textContent = project.gallery ? project.gallery.length : project.scenes.length + 1;
   video.setAttribute('aria-label', title + ' feature walkthrough with on-screen titles');
   video.poster = asset('poster.webp');
   $('#fallback a').href = asset('tour.mp4');
